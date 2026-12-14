@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问卷入口</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;
+       font-family:"Microsoft YaHei",system-ui,sans-serif;color:#666;font-size:15px;background:#f7f7f7}
+</style>
+</head>
+<body>
+<p>正在为您分配问卷…</p>
+<script>
+  /* ============ 两份问卷链接已填好 ============ */
+  var LINK_A = "https://v.wjx.cn/vm/mc65NKf.aspx";   // A 版（故事版）
+  var LINK_B = "https://v.wjx.cn/vm/OoDZ3b0.aspx";   // B 版（纯文本版）
+
+  if (LINK_A.indexOf("AAAA") !== -1 || LINK_B.indexOf("BBBB") !== -1) {
+    document.body.innerHTML = "<p style='color:#c00'>请先把 index.html 里的 A、B 链接替换成真实问卷链接</p>";
+  } else {
+    // 50% 概率进入 A，50% 进入 B
+    var target = (Math.random() < 0.5) ? LINK_A : LINK_B;
+    // 记录一下本轮分配，便于排查（可在浏览器控制台看到）
+    try { console.log("分配组别:", target === LINK_A ? "A" : "B"); } catch (e) {}
+    location.replace(target);
+  }
+</script>
+</body>
+</html>
